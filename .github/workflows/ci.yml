@@ -56,7 +56,7 @@ jobs:
       # The Coursive commit whose v3 manifest rules (spec 0031) and source
       # market (spec 0025) the manifests here are checked against. Bump it
       # when either changes in Coursive.
-      COURSIVE_REF: 17300ded39f4831ce2a52055765ea3e3771699f3
+      COURSIVE_REF: 07b9a903311835429c7035cd3fe36f2ec547320c
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
