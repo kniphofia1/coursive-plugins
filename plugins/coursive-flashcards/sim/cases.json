@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "name": "empty queue",
+      "view": "daily",
+      "action": "start",
+      "expect": {
+        "statePatch": {
+          "patch": {
+            "face": "empty"
+          }
+        }
+      },
+      "args": {},
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "open from canvas",
+      "view": "review-tools",
+      "action": "open",
+      "expect": {
+        "navigation": {
+          "route": "daily"
+        }
+      },
+      "args": {},
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "consent before enrollment",
+      "view": "enroll-card",
+      "action": "enroll",
+      "expect": {
+        "proposal": {
+          "actionId": "enroll"
+        }
+      },
+      "args": {
+        "scope": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "card_id": "c1",
+        "title": "page",
+        "text": "页",
+        "sources": [
+          {
+            "kind": "selection",
+            "selection": {
+              "kind": "subtitle",
+              "card_id": "captions",
+              "quote": "page",
+              "media_ref": "video.1",
+              "start_ms": 258000,
+              "end_ms": 260000,
+              "sentence": "Turn the page."
+            }
+          }
+        ]
+      },
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "enroll a card",
+      "view": "enroll-card",
+      "action": "enroll",
+      "expect": {
+        "notification": {
+          "text": "已加入每日复习，共 1 张卡"
+        }
+      },
+      "args": {
+        "scope": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "card_id": "c1",
+        "title": "page",
+        "text": "页",
+        "sources": [
+          {
+            "kind": "selection",
+            "selection": {
+              "kind": "subtitle",
+              "card_id": "captions",
+              "quote": "page",
+              "media_ref": "video.1",
+              "start_ms": 258000,
+              "end_ms": 260000,
+              "sentence": "Turn the page."
+            }
+          }
+        ]
+      },
+      "approve": true,
+      "calls": []
+    },
+    {
+      "name": "summary is local",
+      "view": "daily",
+      "action": "on_card_ink",
+      "expect": {
+        "notification": {
+          "text": "已记录"
+        }
+      },
+      "args": {
+        "scope": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "traceId": "demo",
+        "schema": "canvas.card.ink@1",
+        "cards": [
+          {
+            "card_id": "c1",
+            "added": 4,
+            "erased": 3,
+            "last_active_ms": 100
+          }
+        ]
+      },
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "queue hides the answer",
+      "view": "daily",
+      "action": "start",
+      "expect": {
+        "statePatch": {
+          "patch": {
+            "front": "page",
+            "revealed": false,
+            "practice": "练习笔画 4 · 擦除 3 · 重点复习"
+          }
+        }
+      },
+      "args": {},
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "turn the card",
+      "view": "daily",
+      "action": "flip",
+      "expect": {
+        "statePatch": {
+          "patch": {
+            "revealed": true,
+            "back": "页"
+          }
+        }
+      },
+      "args": {},
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "jump to the selected time",
+      "view": "daily",
+      "action": "jump",
+      "expect": {
+        "viewPatch": {
+          "patch": {
+            "jump": {
+              "selection": {
+                "kind": "subtitle",
+                "card_id": "captions",
+                "quote": "page",
+                "media_ref": "video.1",
+                "start_ms": 258000,
+                "end_ms": 260000,
+                "sentence": "Turn the page."
+              },
+              "scope": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          }
+        }
+      },
+      "args": {},
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "schedule good",
+      "view": "daily",
+      "action": "rate",
+      "expect": {
+        "statePatch": {
+          "patch": {
+            "face": "empty"
+          }
+        }
+      },
+      "args": {
+        "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc:c1",
+        "generation": 1,
+        "rating": 3
+      },
+      "approve": true,
+      "calls": []
+    },
+    {
+      "name": "import an Anki list",
+      "view": "daily",
+      "action": "import_book",
+      "expect": {
+        "notification": {
+          "text": "已导入 1 条，共 2 张卡"
+        }
+      },
+      "args": {
+        "data": "learn\t学习"
+      },
+      "approve": true,
+      "calls": []
+    },
+    {
+      "name": "next due",
+      "view": "daily",
+      "action": "start",
+      "expect": {
+        "statePatch": {
+          "patch": {
+            "front": "learn"
+          }
+        }
+      },
+      "args": {},
+      "approve": false,
+      "calls": []
+    },
+    {
+      "name": "no background model",
+      "view": "enroll-card",
+      "action": "grade",
+      "expect": {
+        "proposal": {
+          "actionId": "grade"
+        }
+      },
+      "args": {
+        "scope": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "card_id": "c1",
+        "title": "page",
+        "text": "页",
+        "sources": [
+          {
+            "kind": "selection",
+            "selection": {
+              "kind": "subtitle",
+              "card_id": "captions",
+              "quote": "page",
+              "media_ref": "video.1",
+              "start_ms": 258000,
+              "end_ms": 260000,
+              "sentence": "Turn the page."
+            }
+          }
+        ]
+      },
+      "approve": false,
+      "calls": []
+    }
+  ]
+}
