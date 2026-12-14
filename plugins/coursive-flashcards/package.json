@@ -1,0 +1,473 @@
+{
+  "name": "coursive-flashcards",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "README.md",
+    "index.mjs",
+    "books.mjs",
+    "fsrs.mjs"
+  ],
+  "coursive": {
+    "id": "coursive-flashcards",
+    "title": "每日复习",
+    "summary": "导入词书，复习笔记、词卡与错题，按需批改手写拼写。",
+    "categories": [
+      "review"
+    ],
+    "icon": "style",
+    "api": "^3.1.0",
+    "runtime": [
+      {
+        "kind": "pi",
+        "entry": "index.mjs"
+      }
+    ],
+    "permissions": [
+      "library.read",
+      "library.write"
+    ],
+    "contributes": {
+      "actions": [
+        {
+          "id": "start",
+          "action": "start",
+          "title": "开始",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "flip",
+          "action": "flip",
+          "title": "翻卡",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "rate",
+          "action": "rate",
+          "title": "记录复习评分",
+          "permission": "library.write",
+          "write": true
+        },
+        {
+          "id": "enroll",
+          "action": "enroll",
+          "title": "加入每日复习",
+          "permission": "library.write",
+          "write": true
+        },
+        {
+          "id": "open",
+          "action": "open",
+          "title": "打开每日复习",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "sync_card",
+          "action": "sync_card",
+          "title": "同步原生卡片",
+          "permission": "library.write",
+          "write": true
+        },
+        {
+          "id": "import_book",
+          "action": "import_book",
+          "title": "导入词书",
+          "permission": "library.write",
+          "write": true
+        },
+        {
+          "id": "export_anki",
+          "action": "export_anki",
+          "title": "导出 Anki",
+          "permission": "library.write",
+          "write": true
+        },
+        {
+          "id": "next_source",
+          "action": "next_source",
+          "title": "下一语境",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "jump",
+          "action": "jump",
+          "title": "回到来源",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "on_card_ink",
+          "action": "on_card_ink",
+          "title": "笔迹练习摘要",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "grade",
+          "action": "grade",
+          "title": "请小 C 批改本页手写默写",
+          "permission": "library.write",
+          "write": true
+        }
+      ],
+      "slots": [
+        {
+          "id": "enroll-card",
+          "target": "canvas.card.actions",
+          "mode": "list",
+          "document": {
+            "schemaVersion": 1,
+            "body": {
+              "type": "column",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "加入每日复习",
+                  "action": "enroll",
+                  "args": {
+                    "scope": {
+                      "ref": "context.scope"
+                    },
+                    "card_id": {
+                      "ref": "context.card_id"
+                    },
+                    "type": {
+                      "ref": "context.type"
+                    },
+                    "title": {
+                      "ref": "context.title"
+                    },
+                    "text": {
+                      "ref": "context.text"
+                    },
+                    "sources": {
+                      "ref": "context.sources"
+                    },
+                    "srs": {
+                      "ref": "context.srs"
+                    },
+                    "edit": {
+                      "ref": "context.edit"
+                    }
+                  },
+                  "variant": "tonal"
+                },
+                {
+                  "type": "button",
+                  "text": "查看今日复习",
+                  "action": "open",
+                  "args": {},
+                  "variant": "tonal"
+                },
+                {
+                  "type": "button",
+                  "text": "同步复习状态到原生卡片",
+                  "action": "sync_card",
+                  "args": {
+                    "scope": {
+                      "ref": "context.scope"
+                    },
+                    "card_id": {
+                      "ref": "context.card_id"
+                    },
+                    "type": {
+                      "ref": "context.type"
+                    },
+                    "edit": {
+                      "ref": "context.edit"
+                    }
+                  },
+                  "variant": "tonal"
+                },
+                {
+                  "type": "button",
+                  "text": "请小 C 批改本页手写默写",
+                  "action": "grade",
+                  "args": {
+                    "scope": {
+                      "ref": "context.scope"
+                    },
+                    "card_id": {
+                      "ref": "context.card_id"
+                    },
+                    "type": {
+                      "ref": "context.type"
+                    },
+                    "title": {
+                      "ref": "context.title"
+                    },
+                    "text": "",
+                    "study_request": {
+                      "ink": true,
+                      "prompt": "仅抄写图片中的一个手写单词，不改正拼写，不要解释。辨认不清或有多个词时只返回 UNKNOWN。"
+                    }
+                  },
+                  "variant": "tonal"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "review-tools",
+          "target": "canvas.toolbar.tools",
+          "mode": "list",
+          "document": {
+            "schemaVersion": 1,
+            "body": {
+              "type": "column",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "打开每日复习",
+                  "action": "open",
+                  "args": {},
+                  "variant": "tonal"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "navigation": [
+        {
+          "id": "review",
+          "title": "每日复习",
+          "icon": "style",
+          "page": "daily"
+        }
+      ],
+      "pages": [
+        {
+          "id": "daily",
+          "title": "每日复习",
+          "icon": "style",
+          "renderer": "declarative",
+          "document": {
+            "schemaVersion": 1,
+            "body": {
+              "type": "column",
+              "children": [
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "progress"
+                  },
+                  "variant": "subtitle"
+                },
+                {
+                  "type": "card",
+                  "flipKey": {
+                    "ref": "face"
+                  },
+                  "children": [
+                    {
+                      "type": "column",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": {
+                            "ref": "front"
+                          },
+                          "variant": "title"
+                        },
+                        {
+                          "type": "text",
+                          "text": {
+                            "ref": "back"
+                          },
+                          "variant": "body"
+                        },
+                        {
+                          "type": "text",
+                          "text": {
+                            "ref": "practice"
+                          },
+                          "variant": "label"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "button",
+                      "text": "开始",
+                      "action": "start",
+                      "args": {},
+                      "variant": "tonal"
+                    },
+                    {
+                      "type": "button",
+                      "text": "翻卡 F",
+                      "action": "flip",
+                      "args": {},
+                      "variant": "tonal",
+                      "shortcutId": "flip"
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "button",
+                      "text": "1 重来",
+                      "action": "rate",
+                      "args": {
+                        "rating": 1,
+                        "id": {
+                          "ref": "id"
+                        },
+                        "generation": {
+                          "ref": "generation"
+                        }
+                      },
+                      "variant": "tonal",
+                      "shortcutId": "rate1"
+                    },
+                    {
+                      "type": "button",
+                      "text": "2 困难",
+                      "action": "rate",
+                      "args": {
+                        "rating": 2,
+                        "id": {
+                          "ref": "id"
+                        },
+                        "generation": {
+                          "ref": "generation"
+                        }
+                      },
+                      "variant": "tonal",
+                      "shortcutId": "rate2"
+                    },
+                    {
+                      "type": "button",
+                      "text": "3 良好",
+                      "action": "rate",
+                      "args": {
+                        "rating": 3,
+                        "id": {
+                          "ref": "id"
+                        },
+                        "generation": {
+                          "ref": "generation"
+                        }
+                      },
+                      "variant": "tonal",
+                      "shortcutId": "rate3"
+                    },
+                    {
+                      "type": "button",
+                      "text": "4 简单",
+                      "action": "rate",
+                      "args": {
+                        "rating": 4,
+                        "id": {
+                          "ref": "id"
+                        },
+                        "generation": {
+                          "ref": "generation"
+                        }
+                      },
+                      "variant": "tonal",
+                      "shortcutId": "rate4"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "contextLabel"
+                  },
+                  "variant": "body"
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "button",
+                      "text": "回到来源",
+                      "action": "jump",
+                      "args": {},
+                      "variant": "tonal"
+                    },
+                    {
+                      "type": "button",
+                      "text": "下一语境",
+                      "action": "next_source",
+                      "args": {},
+                      "variant": "tonal"
+                    }
+                  ]
+                },
+                {
+                  "type": "divider"
+                },
+                {
+                  "type": "input",
+                  "id": "data",
+                  "label": "粘贴词书 CSV、JSON 或 Anki TSV"
+                },
+                {
+                  "type": "input",
+                  "id": "file",
+                  "label": "或填写本地 inbox 内的文件名"
+                },
+                {
+                  "type": "input",
+                  "id": "sha256",
+                  "label": "文件的 SHA-256"
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "button",
+                      "text": "导入词书",
+                      "action": "import_book",
+                      "args": {
+                        "data": {
+                          "ref": "data"
+                        },
+                        "file": {
+                          "ref": "file"
+                        },
+                        "sha256": {
+                          "ref": "sha256"
+                        }
+                      },
+                      "variant": "tonal"
+                    },
+                    {
+                      "type": "button",
+                      "text": "导出 Anki TSV",
+                      "action": "export_anki",
+                      "args": {},
+                      "variant": "tonal"
+                    }
+                  ]
+                }
+              ]
+            },
+            "shortcuts": {
+              "F": "flip",
+              "1": "rate1",
+              "2": "rate2",
+              "3": "rate3",
+              "4": "rate4"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
