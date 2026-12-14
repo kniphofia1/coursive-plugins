@@ -1,0 +1,243 @@
+{
+  "cases": [
+    {
+      "name": "Markdown lookup",
+      "action": "lookup",
+      "view": "selection",
+      "args": {
+        "selection": {
+          "kind": "markdown",
+          "card_id": "md",
+          "quote": "Page",
+          "utf16_range": [
+            2,
+            6
+          ]
+        }
+      },
+      "approve": false,
+      "expect": {
+        "notification": {
+          "text": "page  /peɪdʒ/\n页，页面\n同根词  pages · paging\n近义词  leaf"
+        }
+      },
+      "calls": []
+    },
+    {
+      "name": "offline pronunciation",
+      "action": "speak",
+      "view": "selection",
+      "args": {
+        "selection": {
+          "kind": "subtitle",
+          "card_id": "captions",
+          "quote": "page",
+          "media_ref": "video.1",
+          "start_ms": 258000,
+          "end_ms": 260000,
+          "sentence": "Turn the page."
+        }
+      },
+      "approve": false,
+      "expect": {
+        "viewPatch": {
+          "viewId": "selection",
+          "patch": {
+            "speech": {
+              "text": "page",
+              "language": "en-US"
+            }
+          }
+        }
+      },
+      "calls": []
+    },
+    {
+      "name": "approval gates collection",
+      "action": "collect",
+      "view": "selection",
+      "args": {
+        "selection": {
+          "kind": "pdf",
+          "card_id": "paper",
+          "page": 14,
+          "quote": "page",
+          "utf16_range": [
+            2,
+            6
+          ],
+          "rects": [
+            [
+              0.2,
+              0.3,
+              0.2,
+              0.1
+            ]
+          ]
+        }
+      },
+      "approve": false,
+      "expect": {
+        "proposal": {
+          "actionId": "collect"
+        }
+      },
+      "calls": []
+    },
+    {
+      "name": "merge markdown",
+      "action": "collect",
+      "view": "selection",
+      "args": {
+        "selection": {
+          "kind": "markdown",
+          "card_id": "md",
+          "quote": "Page",
+          "utf16_range": [
+            2,
+            6
+          ]
+        }
+      },
+      "approve": true,
+      "expect": {
+        "viewPatch": {
+          "viewId": "selection",
+          "patch": {
+            "merge": {
+              "key": "page",
+              "selection": {
+                "kind": "markdown",
+                "card_id": "md",
+                "quote": "Page",
+                "utf16_range": [
+                  2,
+                  6
+                ]
+              },
+              "content": {
+                "data": {
+                  "renderer": "word"
+                }
+              }
+            }
+          }
+        }
+      },
+      "calls": []
+    },
+    {
+      "name": "merge pdf",
+      "action": "collect",
+      "view": "selection",
+      "args": {
+        "selection": {
+          "kind": "pdf",
+          "card_id": "paper",
+          "page": 14,
+          "quote": "page",
+          "utf16_range": [
+            2,
+            6
+          ],
+          "rects": [
+            [
+              0.2,
+              0.3,
+              0.2,
+              0.1
+            ]
+          ]
+        }
+      },
+      "approve": true,
+      "expect": {
+        "viewPatch": {
+          "viewId": "selection",
+          "patch": {
+            "merge": {
+              "key": "page",
+              "selection": {
+                "kind": "pdf",
+                "card_id": "paper",
+                "page": 14,
+                "quote": "page",
+                "utf16_range": [
+                  2,
+                  6
+                ],
+                "rects": [
+                  [
+                    0.2,
+                    0.3,
+                    0.2,
+                    0.1
+                  ]
+                ]
+              },
+              "content": {
+                "data": {
+                  "renderer": "word"
+                }
+              }
+            }
+          }
+        }
+      },
+      "calls": []
+    },
+    {
+      "name": "merge subtitle",
+      "action": "collect",
+      "view": "selection",
+      "args": {
+        "selection": {
+          "kind": "subtitle",
+          "card_id": "captions",
+          "quote": "page",
+          "media_ref": "video.1",
+          "start_ms": 258000,
+          "end_ms": 260000,
+          "sentence": "Turn the page."
+        }
+      },
+      "approve": true,
+      "expect": {
+        "viewPatch": {
+          "viewId": "selection",
+          "patch": {
+            "merge": {
+              "key": "page",
+              "selection": {
+                "kind": "subtitle",
+                "card_id": "captions",
+                "quote": "page",
+                "media_ref": "video.1",
+                "start_ms": 258000,
+                "end_ms": 260000,
+                "sentence": "Turn the page."
+              },
+              "content": {
+                "data": {
+                  "renderer": "word"
+                }
+              }
+            }
+          }
+        }
+      },
+      "calls": []
+    },
+    {
+      "name": "hint needs approval",
+      "action": "mnemonic",
+      "view": "word",
+      "args": {},
+      "expect": {
+        "proposal": {
+          "actionId": "mnemonic"
+        }
+      }
+    }
+  ]
+}
