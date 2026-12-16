@@ -1,0 +1,210 @@
+{
+  "name": "coursive-dictionary",
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "index.mjs",
+    "lexicon.mjs",
+    "import.mjs",
+    "README.md",
+    "demo.json"
+  ],
+  "coursive": {
+    "id": "coursive-dictionary",
+    "title": "离线词典",
+    "summary": "划词查询，按键发音，将不同页码和字幕语境收进同一张单词卡。",
+    "categories": [
+      "review"
+    ],
+    "icon": "menu_book",
+    "api": "^3.1.0",
+    "runtime": [
+      {
+        "kind": "pi",
+        "entry": "index.mjs"
+      }
+    ],
+    "permissions": [
+      "library.read",
+      "library.write"
+    ],
+    "requires": [
+      "speech.speak@1"
+    ],
+    "contributes": {
+      "actions": [
+        {
+          "id": "lookup",
+          "title": "查词",
+          "action": "lookup",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "speak",
+          "title": "发音",
+          "action": "speak",
+          "permission": "library.read",
+          "write": false
+        },
+        {
+          "id": "collect",
+          "title": "收进单词卡",
+          "action": "collect",
+          "permission": "library.write",
+          "write": true
+        },
+        {
+          "id": "mnemonic",
+          "title": "让小 C 生成一句词根助记",
+          "action": "mnemonic",
+          "permission": "library.write",
+          "write": true
+        }
+      ],
+      "slots": [
+        {
+          "id": "selection",
+          "target": "selection.actions",
+          "mode": "list",
+          "document": {
+            "schemaVersion": 1,
+            "body": {
+              "type": "column",
+              "children": [
+                {
+                  "type": "button",
+                  "text": "查词",
+                  "action": "lookup",
+                  "args": {
+                    "selection": {
+                      "ref": "context.selection"
+                    }
+                  },
+                  "variant": "tonal"
+                },
+                {
+                  "type": "button",
+                  "text": "发音",
+                  "action": "speak",
+                  "args": {
+                    "selection": {
+                      "ref": "context.selection"
+                    }
+                  },
+                  "variant": "tonal"
+                },
+                {
+                  "type": "button",
+                  "text": "收进单词卡",
+                  "action": "collect",
+                  "args": {
+                    "selection": {
+                      "ref": "context.selection"
+                    }
+                  },
+                  "variant": "tonal"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "word",
+          "target": "canvas.card.renderer",
+          "mode": "keyed",
+          "document": {
+            "schemaVersion": 1,
+            "body": {
+              "type": "column",
+              "children": [
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "context.object.content.title"
+                  },
+                  "variant": "title"
+                },
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "context.object.content.data.ipa"
+                  },
+                  "variant": "subtitle"
+                },
+                {
+                  "type": "button",
+                  "text": "发音",
+                  "action": "speak",
+                  "args": {
+                    "word": {
+                      "ref": "context.object.content.title"
+                    }
+                  },
+                  "variant": "tonal"
+                },
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "context.object.content.data.meaning"
+                  },
+                  "variant": "body"
+                },
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "context.object.content.data.tags"
+                  },
+                  "variant": "label"
+                },
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "context.object.content.data.family"
+                  },
+                  "variant": "body"
+                },
+                {
+                  "type": "text",
+                  "text": {
+                    "ref": "context.object.content.data.mnemonic"
+                  },
+                  "variant": "body"
+                },
+                {
+                  "type": "button",
+                  "text": "让小 C 生成一句词根助记",
+                  "action": "mnemonic",
+                  "args": {
+                    "object": {
+                      "ref": "context.object"
+                    },
+                    "revision": {
+                      "ref": "context.canvas_revision"
+                    },
+                    "study_request": {
+                      "prompt": "用一句中文帮我记住这个英文单词。只有词源可靠时才解释词根，不确定就用联想。",
+                      "subject": {
+                        "ref": "context.object.content.title"
+                      }
+                    }
+                  },
+                  "variant": "tonal"
+                },
+                {
+                  "type": "divider"
+                },
+                {
+                  "type": "text",
+                  "text": "上下文",
+                  "variant": "subtitle"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

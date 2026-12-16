@@ -1,0 +1,7 @@
+[
+  {"word":"page","phonetic":"peɪdʒ","meaning":"页，页面","roots":["pages","paging"],"synonyms":["leaf"]},
+  {"word":"learn","phonetic":"lɜːn","meaning":"学习，学会","roots":["learner","learning"],"synonyms":["study"]},
+  {"word":"memory","phonetic":"ˈmeməri","meaning":"记忆，存储器","roots":["memorize","memorable"],"synonyms":["recall"]},
+  {"word":"light","phonetic":"laɪt","meaning":"光，轻的","antonyms":["heavy","dark"]},
+  {"word":"visible","phonetic":"ˈvɪzəbl","meaning":"看得见的","roots":["vision","visual"],"antonyms":["invisible"]}
+]
