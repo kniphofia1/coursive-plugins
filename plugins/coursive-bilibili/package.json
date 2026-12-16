@@ -1,0 +1,58 @@
+{
+  "name": "coursive-source-bilibili",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "coursive": {
+    "id": "coursive-bilibili",
+    "title": "B 站看中学",
+    "summary": "按链接或 BV 号导入可访问的视频字幕，无字幕时提供可用的纯音频地址",
+    "icon": "subtitles",
+    "api": "^3.1.0",
+    "runtime": [
+      {
+        "kind": "process",
+        "entry": {
+          "linux-x64": "bin/provider-linux-x64",
+          "linux-arm64": "bin/provider-linux-arm64",
+          "windows-x64": "bin/provider-windows-x64.exe",
+          "macos-arm64": "bin/provider-macos-arm64",
+          "macos-x64": "bin/provider-macos-x64"
+        }
+      }
+    ],
+    "permissions": [
+      "source"
+    ],
+    "contributes": {
+      "sources": [
+        {
+          "id": "bilibili",
+          "title": "B 站看中学",
+          "protocol": "1",
+          "executable": {
+            "linux-x64": "bin/provider-linux-x64",
+            "linux-arm64": "bin/provider-linux-arm64",
+            "windows-x64": "bin/provider-windows-x64.exe",
+            "macos-arm64": "bin/provider-macos-arm64",
+            "macos-x64": "bin/provider-macos-x64"
+          },
+          "hosts": [
+            "bilibili.com",
+            "www.bilibili.com",
+            "m.bilibili.com",
+            "api.bilibili.com",
+            "subtitle.bilibili.com",
+            "*.hdslb.com",
+            "*.bilivideo.com",
+            "*.bilivideo.cn"
+          ],
+          "capabilities": [
+            "url_import",
+            "subtitles"
+          ]
+        }
+      ]
+    }
+  }
+}

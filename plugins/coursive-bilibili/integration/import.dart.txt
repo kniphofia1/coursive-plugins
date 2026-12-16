@@ -1,0 +1,70 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:coursive/features/study_canvas/study_document.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+dynamic action(String name, Object value) {
+  final result = Process.runSync('node', [
+    Platform.environment['DRIVER']!,
+    name,
+    jsonEncode(value),
+  ]);
+  expect(result.exitCode, 0, reason: result.stderr.toString());
+  return jsonDecode(result.stdout as String);
+}
+
+void main() {
+  test('English captions, word merge, reopen and daily review jump', () {
+    final work = Platform.environment['IMPORT_FIXTURE'];
+    final result = jsonDecode(File('$work/result.json').readAsStringSync());
+    expect(result['title'], 'Practice · English');
+    final timeline = StudyTranscript.read(result['transcript'])!;
+    expect(timeline.ref, 'bili:BV0000000001:22');
+    final cue = timeline.cues.single;
+    expect(cue.text, 'Turn the page.');
+    final selection = cue.selection('captions', timeline.ref, 9, 13)!.toJson();
+    expect(selection['quote'], 'page');
+    final merges = action('collect', [
+      {
+        'kind': 'pdf',
+        'card_id': 'pdf',
+        'page': 14,
+        'quote': 'Page',
+        'utf16_range': [0, 4],
+        'rects': [
+          [0, 0, .4, .1],
+        ],
+      },
+      selection,
+    ]);
+    var doc = StudyDocument();
+    for (final m in merges) {
+      final batch = doc.mergeSelection('coursive-dictionary', m, Offset.zero)!;
+      if (m == merges.first) {
+        expect(batch.created, hasLength(1));
+        expect(batch.needsApproval, isFalse);
+      } else {
+        expect(batch.updated.single.id, doc.pluginObjects.single.id);
+        expect(batch.needsApproval, isTrue);
+      }
+      doc.commitPluginBatch(batch);
+      doc = StudyDocument.fromJson(jsonDecode(jsonEncode(doc.json())));
+    }
+    expect(
+      doc.mergeSelection('coursive-dictionary', merges.last, Offset.zero),
+      isNull,
+    );
+    final word = doc.pluginObjects.single;
+    expect(word.anchors, hasLength(2));
+    final jump = action('review', {
+      'card_id': word.id,
+      'title': word.title,
+      'text': word.text,
+      'sources': word.anchors,
+    });
+    expect(jump, selection);
+    expect(timeline.find(jump), cue);
+    expect([cue.start, cue.end], [258000, 260000]);
+  });
+}
